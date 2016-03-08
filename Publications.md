@@ -1,8 +1,23 @@
-# Publications #
+# Publications
 
 The following are some examples of publishing joined data for posts.
 
 ```javascript
+var publicationOptionsSchema = new SimpleSchema({
+  limit:{
+    type: Number,
+    optional: true
+  },
+  skip:{
+    type: Number,
+    optional: true
+  },
+  sort:{
+    type: Number,
+    optional: true
+  }
+});
+
 Meteor.publish('posts', function(options) {
     var friendMap;
 
@@ -17,6 +32,8 @@ Meteor.publish('posts', function(options) {
     friendMap.push(this.userId);
 
     options = options || {};
+
+    check(options, publicationOptionsSchema)
 
     //only allow the limit and skip options
     options = _.pick(options, "limit", "skip", "sort");
@@ -44,4 +61,4 @@ Meteor.publish('posts', function(options) {
     });
 
 });
-``
+```
